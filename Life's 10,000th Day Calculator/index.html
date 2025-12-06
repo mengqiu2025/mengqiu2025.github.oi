@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人生第1万天计算器 | 你的里程碑</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="language-switcher">
+            <button class="lang-btn active" id="lang-zh">中文</button>
+            <button class="lang-btn" id="lang-en">English</button>
+        </div>
+
+        <h1 data-i18n="title">📅 人生第1万天计算器</h1>
+        <p class="tagline" data-i18n="tagline">生命中的每一个里程碑都值得被铭记与庆祝</p>
+        
+        <div class="input-card">
+            <label for="birthday" data-i18n="birthday_label">选择你的出生日期：</label>
+            <div class="input-row">
+                <div class="custom-date-input" id="custom-date-display" onclick="toggleDatePicker()">
+                    <span id="selected-date-text" data-i18n="select_date_hint">点击选择日期</span>
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <input type="hidden" id="birthday" name="birthday">
+                <button class="calculate-btn" onclick="calculate10000thDay()" data-i18n="calculate_btn">计算我的第1万天</button>
+                
+                <div id="custom-date-picker" class="custom-date-picker">
+                    <div class="picker-header">
+                        <button class="nav-btn" onclick="changePickerMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <div class="header-title" onclick="toggleYearMonthSelector()">
+                            <span id="current-month-year">2025年12月</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <button class="nav-btn" onclick="changePickerMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <!-- 年/月快速选择器 -->
+                    <div id="year-month-selector" class="year-month-selector" style="display: none;">
+                        <div class="selector-header">
+                            <button class="selector-nav-btn" onclick="changeSelectorYear(-1)"><i class="fas fa-chevron-left"></i></button>
+                            <h4 id="current-selector-year">2025</h4>
+                            <button class="selector-nav-btn" onclick="changeSelectorYear(1)"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="month-grid">
+                            <div class="month-item" data-month="0" onclick="selectMonth(0)">1月</div>
+                            <div class="month-item" data-month="1" onclick="selectMonth(1)">2月</div>
+                            <div class="month-item" data-month="2" onclick="selectMonth(2)">3月</div>
+                            <div class="month-item" data-month="3" onclick="selectMonth(3)">4月</div>
+                            <div class="month-item" data-month="4" onclick="selectMonth(4)">5月</div>
+                            <div class="month-item" data-month="5" onclick="selectMonth(5)">6月</div>
+                            <div class="month-item" data-month="6" onclick="selectMonth(6)">7月</div>
+                            <div class="month-item" data-month="7" onclick="selectMonth(7)">8月</div>
+                            <div class="month-item" data-month="8" onclick="selectMonth(8)">9月</div>
+                            <div class="month-item" data-month="9" onclick="selectMonth(9)">10月</div>
+                            <div class="month-item" data-month="10" onclick="selectMonth(10)">11月</div>
+                            <div class="month-item" data-month="11" onclick="selectMonth(11)">12月</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 日期选择器主内容 -->
+                    <div class="date-picker-content">
+                        <div class="weekdays"></div>
+                        <div id="calendar-days" class="calendar-days"></div>
+                    </div>
+                    
+                    <div class="picker-footer">
+                        <button class="footer-btn" onclick="clearSelectedDate()" data-i18n="clear_btn">清除</button>
+                        <button class="footer-btn today-btn" onclick="selectToday()" data-i18n="today_btn">今天</button>
+                        <button class="footer-btn confirm-btn" onclick="confirmDateSelection()" data-i18n="confirm_btn">确认</button>
+                    </div>
+                </div>
+            </div>
+            <div class="language-hint">
+                <i class="fas fa-info-circle"></i>
+                <span data-i18n="custom_date_hint">此日期选择器完全支持中英文切换</span>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #777;" data-i18n="birthday_note">
+                * 第1万天是从出生当天开始计算的（生日当天为第1天）
+            </p>
+        </div>
+        
+        <div id="error-message" class="error-message"></div>
+        
+        <div id="result" class="result-area" style="display: none;"></div>
+        
+        <footer data-i18n="footer">
+            <p>✨ 每一个今天都是余生中最年轻的一天</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
